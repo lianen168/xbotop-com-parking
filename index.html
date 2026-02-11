@@ -3,798 +3,425 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XBOTOP | AI Protocol Platform</title>
+    <title>XBOTOP.COM | The Apex of Automated Intelligence</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #00e0ff;
-            --secondary: #b060ff;
-            --accent: #ff4080;
-            --dark-bg: #0b0b14;
-            --card-bg: rgba(20, 20, 40, 0.8);
-            --text-light: #d0d0ff;
-            --text-dim: #a0a0d0;
+            --bg-color: #050508;
+            --card-bg: rgba(20, 20, 25, 0.7);
+            --primary-cyan: #00f3ff;
+            --primary-purple: #bc13fe;
+            --accent-red: #ff2a6d; /* For the X */
+            --text-main: #e0e0e0;
+            --text-dim: #8892b0;
+            --border: rgba(255, 255, 255, 0.1);
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
+
         body {
-            background: var(--dark-bg);
-            color: var(--text-light);
-            font-family: 'Exo 2', sans-serif;
-            min-height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
             overflow-x: hidden;
-            position: relative;
+            line-height: 1.6;
         }
-        
-        /* Animated background */
-        .bg-animation {
+
+        /* Background Grid Animation */
+        .bg-grid {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
             z-index: -2;
-            overflow: hidden;
+            perspective: 500px;
         }
-        
-        .bg-particle {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(var(--color-rgb), 0.1);
-            filter: blur(8px);
-        }
-        
-        /* Main container with scroll sections */
-        .scroll-container {
-            position: relative;
-            width: 100%;
-        }
-        
-        .section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 80px 20px;
-            position: relative;
-        }
-        
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding-top: 60px;
-        }
-        
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
-        .domain-name {
-            font-family: 'Orbitron', monospace;
-            font-size: 5.5rem;
-            font-weight: 900;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 1.5rem;
-            letter-spacing: 2px;
-            text-shadow: 0 0 25px rgba(176, 96, 255, 0.4);
-            line-height: 1.1;
-        }
-        
-        .tagline {
-            font-size: 1.4rem;
-            color: var(--text-dim);
-            margin-bottom: 3rem;
-            line-height: 1.6;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .interpretation-container {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin: 3rem 0;
-            flex-wrap: wrap;
-        }
-        
-        .interpretation-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 2rem;
-            width: 100%;
-            max-width: 400px;
-            border: 1px solid rgba(100, 100, 200, 0.3);
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .interpretation-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            border-color: var(--primary);
-        }
-        
-        .interpretation-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .interpretation-desc {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: var(--text-dim);
-        }
-        
-        /* Scroll indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: var(--text-dim);
-            animation: bounce 2s infinite;
-        }
-        
-        .scroll-text {
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-        
-        /* Applications Section */
-        .applications-section {
-            background: rgba(10, 10, 20, 0.8);
-            width: 100%;
-        }
-        
-        .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 2px;
-        }
-        
-        .applications-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
+
+        .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        
-        .app-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            border: 1px solid rgba(100, 100, 200, 0.2);
-            transition: all 0.3s ease;
-            height: 100%;
-        }
-        
-        .app-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-        }
-        
-        .app-icon {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
+
+        /* === HERO SECTION === */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
+            margin-bottom: 50px;
         }
-        
-        .app-title {
+
+        /* Dynamic Title Styling */
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Clamp: Minimum 3rem, Preferred 15% of viewport width, Max 8rem */
+            font-size: clamp(3.5rem, 15vw, 9rem);
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.4rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        /* The "X" - Unstable, Glitching, Red/White */
+        .brand-x {
+            color: #fff;
+            text-shadow: 2px 2px 0px var(--accent-red);
+            position: relative;
+            animation: glitch-skew 3s infinite linear alternate-reverse;
+            margin-right: 5px;
+        }
+
+        /* The "BOTOP" - Stable, Metallic, Scanning Blue */
+        .brand-botop {
+            background: linear-gradient(90deg, #fff, var(--primary-cyan), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine-scan 4s linear infinite;
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--primary-cyan);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        /* === 9-GRID SECTION === */
+        .grid-section {
+            width: 100%;
+            margin-bottom: 100px;
+        }
+
+        .section-header {
             text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            display: inline-block;
+            padding-bottom: 10px;
         }
-        
-        .app-desc {
-            color: var(--text-dim);
-            line-height: 1.6;
-            font-size: 1rem;
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
-        
-        /* Pricing Section */
-        .pricing-section {
-            text-align: center;
-        }
-        
-        .price-display {
-            background: linear-gradient(135deg, rgba(0, 224, 255, 0.1), rgba(176, 96, 255, 0.1));
-            border-radius: 20px;
-            padding: 3rem;
-            max-width: 700px;
-            margin: 2rem auto;
-            border: 1px solid rgba(0, 224, 255, 0.3);
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 25px;
+            transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
         }
-        
-        .price-display::before {
+
+        .card:hover {
+            border-color: var(--primary-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.1);
+        }
+
+        /* Corner accents for cards */
+        .card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
-            animation: shine 3s infinite linear;
+            top: 0; left: 0; width: 0; height: 2px;
+            background: var(--primary-cyan);
+            transition: width 0.3s;
         }
-        
-        .price-amount {
+        .card:hover::before { width: 100%; }
+
+        .card-icon {
+            font-size: 1.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 4.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            text-shadow: 0 0 20px rgba(0, 224, 255, 0.5);
         }
-        
-        .price-installment {
-            font-size: 1.4rem;
-            color: var(--text-dim);
-            margin-bottom: 2rem;
-        }
-        
-        /* Contact Section */
-        .contact-section {
-            background: rgba(15, 15, 25, 0.9);
-            width: 100%;
-        }
-        
-        .contact-container {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        .email-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.8rem;
-            color: var(--primary);
-            text-decoration: none;
-            padding: 1.5rem 3rem;
-            border-radius: 12px;
-            background: var(--card-bg);
-            border: 1px solid rgba(0, 224, 255, 0.4);
-            transition: all 0.3s ease;
-            margin-top: 2rem;
-            font-family: 'Inter', sans-serif;
-            font-weight: 500;
-        }
-        
-        .email-link:hover {
-            background: rgba(0, 224, 255, 0.1);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 224, 255, 0.2);
-        }
-        
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 3rem 20px;
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(100, 100, 200, 0.2);
-            width: 100%;
-        }
-        
-        .footer-tagline {
+
+        .card h3 {
             font-family: 'Orbitron', sans-serif;
             font-size: 1.2rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #fff;
         }
-        
-        /* Navigation dots */
-        .nav-dots {
-            position: fixed;
-            right: 30px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            z-index: 100;
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
         }
-        
-        .nav-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(100, 100, 200, 0.4);
-            cursor: pointer;
-            transition: all 0.3s ease;
+
+        /* === PRICING SECTION === */
+        .pricing-container {
+            width: 100%;
+            max-width: 800px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.8) 100%);
+            border: 1px solid var(--border);
+            padding: 50px 20px;
+            text-align: center;
+            margin-bottom: 80px;
             position: relative;
         }
-        
-        .nav-dot.active {
-            background: var(--primary);
-            box-shadow: 0 0 10px rgba(0, 224, 255, 0.7);
+
+        .price-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
         }
-        
-        .nav-dot:hover {
-            transform: scale(1.3);
+
+        .installments {
+            color: var(--primary-cyan);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
         }
-        
-        .nav-dot-label {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(20, 20, 40, 0.9);
-            color: var(--text-light);
-            padding: 5px 10px;
+
+        .buy-btn {
+            display: inline-block;
+            background-color: var(--primary-cyan);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 18px 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .buy-btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+        }
+
+        /* === FOOTER === */
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .copy-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: 1px dashed var(--text-dim);
             border-radius: 5px;
+        }
+
+        .email-text {
+            color: #fff;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--primary-purple);
+            color: var(--primary-purple);
+            padding: 5px 12px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
+            transition: all 0.2s;
         }
-        
-        .nav-dot:hover .nav-dot-label {
-            opacity: 1;
+
+        .copy-btn:hover {
+            background: var(--primary-purple);
+            color: #fff;
         }
-        
-        /* Animations */
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
-            40% { transform: translateY(-15px) translateX(-50%); }
-            60% { transform: translateY(-7px) translateX(-50%); }
+
+        /* === ANIMATIONS === */
+        @keyframes shine-scan {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
         }
-        
-        @keyframes shine {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); opacity: 1; }
+            10% { transform: skew(-5deg); opacity: 0.9; }
+            20% { transform: skew(5deg); opacity: 1; }
+            90% { transform: skew(0deg); }
+            92% { transform: translate(2px, 0); }
+            94% { transform: translate(-2px, 0); }
+            100% { transform: translate(0, 0); }
         }
-        
-        /* Responsive */
-        @media (max-width: 1100px) {
-            .domain-name {
-                font-size: 4.5rem;
-            }
-            
-            .nav-dots {
-                right: 15px;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .domain-name {
-                font-size: 3.5rem;
-            }
-            
-            .section-title {
-                font-size: 2.5rem;
-            }
-            
-            .price-amount {
-                font-size: 3.5rem;
-            }
-            
-            .interpretation-container {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .interpretation-card {
-                max-width: 100%;
-            }
-            
-            .applications-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .nav-dots {
-                display: none;
-            }
-            
-            .email-link {
-                font-size: 1.4rem;
-                padding: 1.2rem 2rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .domain-name {
-                font-size: 2.8rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .price-amount {
-                font-size: 2.8rem;
-            }
-            
-            .price-display {
-                padding: 2rem 1.5rem;
-            }
-            
-            .tagline {
-                font-size: 1.2rem;
-            }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .price-tag { font-size: 2.5rem; }
+            .buy-btn { width: 100%; padding: 15px 0; }
         }
     </style>
 </head>
 <body>
-    <!-- Background animation -->
-    <div class="bg-animation" id="bgAnimation"></div>
-    
-    <!-- Navigation dots -->
-    <div class="nav-dots">
-        <div class="nav-dot active" data-section="hero">
-            <span class="nav-dot-label">Home</span>
-        </div>
-        <div class="nav-dot" data-section="applications">
-            <span class="nav-dot-label">Applications</span>
-        </div>
-        <div class="nav-dot" data-section="pricing">
-            <span class="nav-dot-label">Pricing</span>
-        </div>
-        <div class="nav-dot" data-section="contact">
-            <span class="nav-dot-label">Contact</span>
-        </div>
-    </div>
-    
-    <!-- Main scroll container -->
-    <div class="scroll-container">
-        <!-- Hero Section -->
-        <section id="hero" class="section hero">
-            <div class="hero-content">
-                <h1 class="domain-name">XBOTOP.COM</h1>
-                <p class="tagline">
-                    The 6-character apex domain at the intersection of X, autonomous bots, 
-                    and next-generation intelligence protocols.
-                </p>
-                
-                <div class="interpretation-container">
-                    <div class="interpretation-card">
-                        <h3 class="interpretation-title">
-                            <i class="fas fa-robot"></i> X + BOT + OP
-                        </h3>
-                        <p class="interpretation-desc">
-                            Protocol-level operations for decentralized robotics and AI agents.
-                            The foundation for on-chain bot marketplaces, decentralized compute networks,
-                            and AI agent operating systems.
-                        </p>
-                    </div>
-                    
-                    <div class="interpretation-card">
-                        <h3 class="interpretation-title">
-                            <i class="fas fa-crown"></i> X + BOT + TOP
-                        </h3>
-                        <p class="interpretation-desc">
-                            The apex platform for next-generation AI agents. Represents the highest tier
-                            of autonomous intelligence systems, elite robotics platforms, and
-                            top-tier AI infrastructure.
-                        </p>
-                    </div>
-                </div>
-                
-                <div class="scroll-indicator">
-                    <span class="scroll-text">Scroll to explore</span>
-                    <i class="fas fa-chevron-down"></i>
-                </div>
+
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <!-- Hero Section with Dynamic Split Title -->
+        <section class="hero">
+            <div class="brand-wrapper">
+                <span class="brand-x">X</span><span class="brand-botop">BOTOP</span>
             </div>
-        </section>
-        
-        <!-- Applications Section -->
-        <section id="applications" class="section applications-section">
-            <h2 class="section-title">Ideal Applications</h2>
-            
-            <div class="applications-grid">
-                <div class="app-card">
-                    <div class="app-icon">
-                        <i class="fas fa-microchip"></i>
-                    </div>
-                    <h3 class="app-title">AI Agent Development</h3>
-                    <p class="app-desc">
-                        Complete platforms for creating, training, and deploying autonomous AI agents
-                        with protocol-native capabilities.
-                    </p>
-                </div>
-                
-                <div class="app-card">
-                    <div class="app-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3 class="app-title">Autonomous OS</h3>
-                    <p class="app-desc">
-                        Operating systems designed specifically for autonomous robotics,
-                        with X-tier performance and reliability.
-                    </p>
-                </div>
-                
-                <div class="app-card">
-                    <div class="app-icon">
-                        <i class="fas fa-store"></i>
-                    </div>
-                    <h3 class="app-title">On-chain Bot Marketplaces</h3>
-                    <p class="app-desc">
-                        Decentralized marketplaces for AI agents, trading bots, and autonomous
-                        services (Bitcoin Runes, AI Agents, etc.).
-                    </p>
-                </div>
-                
-                <div class="app-card">
-                    <div class="app-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <h3 class="app-title">Decentralized Compute Networks</h3>
-                    <p class="app-desc">
-                        Distributed infrastructure for AI inference, training, and autonomous
-                        operations at global scale.
-                    </p>
-                </div>
-                
-                <div class="app-card">
-                    <div class="app-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3 class="app-title">LLM-powered Bot Platforms</h3>
-                    <p class="app-desc">
-                        Developer environments for building and scaling LLM-powered autonomous
-                        systems with top-tier tooling.
-                    </p>
-                </div>
-                
-                <div class="app-card">
-                    <div class="app-icon">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <h3 class="app-title">X-tier AI Infrastructure</h3>
-                    <p class="app-desc">
-                        Premium brand identity for elite AI infrastructure, protocol layers,
-                        and autonomous intelligence frameworks.
-                    </p>
-                </div>
+            <div class="tagline">
+                >>> The Apex of Automated Operations <<<
             </div>
-        </section>
-        
-        <!-- Pricing Section -->
-        <section id="pricing" class="section pricing-section">
-            <h2 class="section-title">Domain Acquisition</h2>
-            
-            <div class="price-display">
-                <div class="price-amount">$36,900 USD</div>
-                <div class="price-installment">6-month installment plan available</div>
-                <p style="color: var(--text-dim); margin-top: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-                    Premium 6-character domain combining the power of X (unknown/elite), 
-                    BOT (autonomous intelligence), and OP/TOP (operations/apex positioning).
-                    A strategic asset for next-generation AI and robotics ventures.
-                </p>
-            </div>
-        </section>
-        
-        <!-- Contact Section -->
-        <section id="contact" class="section contact-section">
-            <div class="contact-container">
-                <h2 class="section-title">Contact for Acquisition</h2>
-                <p style="color: var(--text-dim); font-size: 1.2rem; margin-bottom: 2rem; max-width: 700px;">
-                    XBOTOP.COM is available for serious acquisition inquiries from visionary projects
-                    in AI, autonomous systems, and next-generation protocol development.
-                </p>
-                
-                <a href="mailto:joshua369x@gmail.com" class="email-link">
-                    <i class="fas fa-envelope"></i>
-                    joshua369x@gmail.com
-                </a>
-            </div>
-        </section>
-        
-        <!-- Footer -->
-        <footer>
-            <div class="footer-tagline">INFINITE • AUTONOMOUS • PROTOCOL-NATIVE</div>
-            <p>© 2023 XBOTOP.COM — The Apex Domain for Next-Generation AI Agents</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
-                X + BOT + OP = Protocol Operations | X + BOT + TOP = Apex Platform
+            <p style="max-width: 600px; color: var(--text-dim);">
+                A premier 6-letter domain defining the intersection of the Unknown (X), Robotics (BOT), and Optimization/Operations (OP).
             </p>
+        </section>
+
+        <!-- 9 Core Fields Grid -->
+        <section class="grid-section">
+            <div style="text-align:center;">
+                <h2 class="section-header">DOMAIN UTILITY MATRIX</h2>
+            </div>
+            
+            <div class="features-grid">
+                <!-- 1 -->
+                <div class="card">
+                    <div class="card-icon">01 // X-BOT OPERATIONS</div>
+                    <h3>Bot Swarm Command</h3>
+                    <p>Centralized dashboard for managing autonomous bot swarms and decentralized agents.</p>
+                </div>
+                <!-- 2 -->
+                <div class="card">
+                    <div class="card-icon">02 // TOP TIER BOTS</div>
+                    <h3>Elite Trading Algos</h3>
+                    <p>Marketplace for high-performance ("Top") institutional trading bots and arbitrage systems.</p>
+                </div>
+                <!-- 3 -->
+                <div class="card">
+                    <div class="card-icon">03 // X-PLATFORM AUTO</div>
+                    <h3>Cross-App Automation</h3>
+                    <p>The "X" represents cross-platform. Universal automation layers connecting disparate APIs.</p>
+                </div>
+                <!-- 4 -->
+                <div class="card">
+                    <div class="card-icon">04 // AI OPTIMIZATION</div>
+                    <h3>Model Fine-Tuning</h3>
+                    <p>Automated "Bot Optimization" (BOT-OP). Services that refine LLMs and AI agents for peak efficiency.</p>
+                </div>
+                <!-- 5 -->
+                <div class="card">
+                    <div class="card-icon">05 // BOT OPERATOR</div>
+                    <h3>Human-in-the-Loop</h3>
+                    <p>Professional interfaces for human operators managing critical robotic infrastructure.</p>
+                </div>
+                <!-- 6 -->
+                <div class="card">
+                    <div class="card-icon">06 // XENON COMPUTE</div>
+                    <h3>Decentralized GPU</h3>
+                    <p>Next-gen cloud infrastructure providing compute power for autonomous entities.</p>
+                </div>
+                <!-- 7 -->
+                <div class="card">
+                    <div class="card-icon">07 // EXOSKELETONS</div>
+                    <h3>Industrial Robotics</h3>
+                    <p>Hardware-focused brand for wearable robotics and industrial automation (X-BOTs).</p>
+                </div>
+                <!-- 8 -->
+                <div class="card">
+                    <div class="card-icon">08 // PROTOCOL X</div>
+                    <h3>Agent Standards</h3>
+                    <p>Defining the "Operation Protocol" (OP) for how future AI agents communicate on-chain.</p>
+                </div>
+                <!-- 9 -->
+                <div class="card">
+                    <div class="card-icon">09 // THE UNKNOWN</div>
+                    <h3>Next-Gen Stealth</h3>
+                    <p>A brand ready for technologies that haven't been invented yet. The X factor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-container">
+            <p style="color: var(--text-dim); margin-bottom: 10px;">IMMEDIATE ACQUISITION PRICE</p>
+            <div class="price-tag">$3,690 USD</div>
+            <div class="installments">
+                [ 6-MONTH INSTALLMENT PLAN AVAILABLE ]
+            </div>
+            
+            <!-- Link opens in new tab to Spaceship -->
+            <a href="https://www.spaceship.com/s/buy/xbotop.com/conqd0zHuq8ZPfyX" target="_blank" class="buy-btn">
+                SECURE DOMAIN NOW
+            </a>
+            
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #666;">
+                Transaction secured via Spaceship.com Escrow
+            </p>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer>
+            <div style="margin-bottom: 10px; color: var(--primary-cyan); letter-spacing: 2px;">
+                INQUIRIES & NEGOTIATIONS
+            </div>
+            
+            <div class="copy-wrapper">
+                <span class="email-text">joshua369x@gmail.com</span>
+                <button class="copy-btn" onclick="copyEmail()">COPY</button>
+            </div>
+            
+            <p style="margin-top: 30px; color: #444;">&copy; 2026 XBOTOP.COM</p>
         </footer>
     </div>
 
     <script>
-        // Create animated background particles
-        document.addEventListener('DOMContentLoaded', function() {
-            const bgAnimation = document.getElementById('bgAnimation');
-            const colors = [
-                {rgb: "0, 224, 255", name: "primary"},
-                {rgb: "176, 96, 255", name: "secondary"},
-                {rgb: "255, 64, 128", name: "accent"}
-            ];
+        function copyEmail() {
+            const email = "joshua369x@gmail.com";
+            const btn = document.querySelector('.copy-btn');
             
-            // Create particles
-            for (let i = 0; i < 40; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'bg-particle';
+            navigator.clipboard.writeText(email).then(() => {
+                // Change text to indicate success
+                btn.innerText = "COPIED";
+                btn.style.backgroundColor = "#fff";
+                btn.style.color = "#000";
                 
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                particle.style.setProperty('--color-rgb', color.rgb);
-                
-                const size = Math.random() * 150 + 50;
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                
-                const startX = Math.random() * 100;
-                const startY = Math.random() * 100;
-                particle.style.left = `${startX}vw`;
-                particle.style.top = `${startY}vh`;
-                
-                bgAnimation.appendChild(particle);
-                
-                // Animate particle
-                const duration = Math.random() * 30 + 20;
-                const keyframes = [
-                    { transform: `translate(0, 0)`, opacity: 0.05 },
-                    { transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)`, opacity: 0.15 },
-                    { transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)`, opacity: 0.05 }
-                ];
-                
-                particle.animate(keyframes, {
-                    duration: duration * 1000,
-                    iterations: Infinity,
-                    direction: 'alternate',
-                    easing: 'ease-in-out'
-                });
-            }
-            
-            // Navigation dots functionality
-            const navDots = document.querySelectorAll('.nav-dot');
-            const sections = document.querySelectorAll('.section');
-            
-            // Update active dot on scroll
-            function updateActiveDot() {
-                let currentSection = '';
-                const scrollPosition = window.scrollY + window.innerHeight / 3;
-                
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.clientHeight;
-                    
-                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                        currentSection = section.id;
-                    }
-                });
-                
-                navDots.forEach(dot => {
-                    dot.classList.remove('active');
-                    if (dot.dataset.section === currentSection) {
-                        dot.classList.add('active');
-                    }
-                });
-            }
-            
-            // Scroll to section when dot clicked
-            navDots.forEach(dot => {
-                dot.addEventListener('click', function() {
-                    const sectionId = this.dataset.section;
-                    const section = document.getElementById(sectionId);
-                    
-                    if (section) {
-                        window.scrollTo({
-                            top: section.offsetTop,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    btn.innerText = "COPY";
+                    btn.style.backgroundColor = "transparent";
+                    btn.style.color = "#bc13fe";
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
             });
-            
-            // Listen for scroll events
-            window.addEventListener('scroll', updateActiveDot);
-            updateActiveDot(); // Initial call
-            
-            // Add scroll-triggered animations for cards
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -100px 0px'
-            };
-            
-            const observer = new IntersectionObserver(function(entries) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
-            
-            // Observe app cards
-            const appCards = document.querySelectorAll('.app-card');
-            appCards.forEach((card, index) => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                card.style.transitionDelay = `${index * 0.1}s`;
-                observer.observe(card);
-            });
-            
-            // Observe interpretation cards
-            const interpretationCards = document.querySelectorAll('.interpretation-card');
-            interpretationCards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(card);
-            });
-            
-            // Email link hover effect
-            const emailLink = document.querySelector('.email-link');
-            emailLink.addEventListener('mouseenter', function() {
-                const icon = this.querySelector('i');
-                icon.style.transform = 'rotate(15deg) scale(1.2)';
-                icon.style.transition = 'transform 0.3s ease';
-            });
-            
-            emailLink.addEventListener('mouseleave', function() {
-                const icon = this.querySelector('i');
-                icon.style.transform = 'rotate(0deg) scale(1)';
-            });
-            
-            // Domain name animation on load
-            const domainName = document.querySelector('.domain-name');
-            domainName.style.opacity = '0';
-            domainName.style.transform = 'translateY(20px)';
-            domainName.style.transition = 'opacity 1s ease, transform 1s ease';
-            
-            setTimeout(() => {
-                domainName.style.opacity = '1';
-                domainName.style.transform = 'translateY(0)';
-            }, 300);
-        });
+        }
     </script>
 </body>
 </html>
